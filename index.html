@@ -73,10 +73,10 @@ nav button{white-space:nowrap;min-height:44px;padding:0 14px;font-size:15px;bord
 .dark :focus-visible{outline-color:var(--espBlue)}
 .dark button{border-color:#7d6b57}
 .dark input[type=range]{background-image:linear-gradient(#a8937a,#a8937a)}
-.dark .demo .mine,.dark .nums dt{color:var(--espSoft)}
+.dark .nums dt{color:#d6c7ae}
 .dark button[aria-pressed=true]{background:var(--espInk);color:var(--esp)}
 .dark a:not(.btn){color:var(--espBlue)}
-#where{font-size:clamp(19px,1.7vw,22px);font-weight:500;line-height:1.35;margin-top:22px;min-height:4.05em}
+#where{font-size:clamp(19px,1.7vw,22px);font-weight:500;line-height:1.35;margin-top:22px;min-height:2.7em}
 .net{display:grid;grid-template-columns:minmax(0,270px) minmax(0,1fr);gap:clamp(20px,4vw,56px);margin-top:40px;align-items:center}
 .net .stage{height:clamp(380px,46vw,580px)}
 #pad{width:100%;max-width:270px;aspect-ratio:1;display:block;background:#f6f0e4;border-radius:10px;touch-action:none;cursor:crosshair}
@@ -85,13 +85,30 @@ nav button{white-space:nowrap;min-height:44px;padding:0 14px;font-size:15px;bord
 @media(max-width:760px){.net{grid-template-columns:1fr}}
 
 .demos{background:var(--cream)}
-.demo{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center;margin-top:clamp(56px,7vw,104px)}
-.demo.flip .stage{order:2}
-@media(min-width:861px){.demo.flip{grid-template-columns:minmax(0,1fr) minmax(0,1.55fr)}}
-.demo .stage{height:clamp(360px,42vw,540px)}
-.demo h3+p{margin-top:14px}
-.demo .mine{margin-top:12px;color:var(--soft)}
-@media(max-width:860px){.demo{grid-template-columns:1fr}.demo.flip .stage{order:0}}
+.glance{margin-top:32px;border-bottom:1px solid var(--line)}
+.glance a{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.5fr) minmax(0,1.2fr);gap:2px 24px;padding:14px 0;border-top:1px solid var(--line);text-decoration:none}
+.glance b{font-weight:600}
+.glance a:hover b{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:720px){.glance a{grid-template-columns:1fr}}
+.group{margin-top:clamp(56px,7vw,88px);font-size:clamp(24px,2.6vw,34px)}
+.dark .group{margin-top:0}
+.panel{margin-top:28px;border-radius:18px;overflow:hidden;scroll-margin-top:84px;background:var(--p);border:1px solid var(--pl)}
+#fraud{--p:#fffaf0;--pl:#dccdb2}#forecasting{--p:#ecdfc8;--pl:#d3c09c}#tumour{--p:#fffaf0;--pl:#dccdb2}
+#earthquake{--p:#3a2f25;--pl:#6a5743}#ledger{--p:#4a3c2f;--pl:#7d6850}
+.panel header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 24px;align-items:baseline;padding:clamp(20px,2.6vw,32px) clamp(18px,3vw,40px);border-bottom:1px solid var(--pl)}
+.panel h3{font-size:clamp(28px,3.4vw,42px);grid-row:span 2;align-self:center}
+.panel header p{text-align:right;font-weight:500}
+.panel header .data{font-weight:400;font-size:15px;color:var(--soft)}
+.dark .panel header .data{color:#d6c7ae}
+.body{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,3vw,48px);align-items:center;padding:clamp(18px,3vw,40px)}
+.body .stage{height:clamp(360px,40vw,520px)}
+@media(max-width:860px){.body{grid-template-columns:1fr}.panel header{grid-template-columns:1fr}.panel header p{text-align:left}}
+.what{display:grid;gap:10px}
+.what div{display:grid;grid-template-columns:6.2em minmax(0,1fr);gap:12px}
+.what dt{font-weight:600}
+*+.what{margin-top:22px}
+.dark .what dd{color:#e9dcc6}
+@media(max-width:420px){.what div{grid-template-columns:1fr;gap:0}}
 .ctl{display:grid;gap:14px;margin-top:24px}
 .ctl label{display:grid;grid-template-columns:1fr auto;font-size:16px;gap:0 12px}
 .ctl output{font-weight:600}
@@ -141,7 +158,7 @@ textarea{width:100%;min-height:270px;font:inherit;font-size:16px;line-height:1.5
 .contact .pri{background:var(--espInk);color:var(--esp)}
 .contact .row{margin-top:30px}
 .contact :focus-visible{outline-color:var(--espBlue)}
-@media(max-width:760px){.net .stage{height:330px}.towers{height:330px}.demo .stage{height:340px}}
+@media(max-width:760px){.net .stage{height:330px}.towers{height:330px}.body .stage{height:320px}}
 footer{background:var(--esp);color:var(--espSoft);padding:0 max(5vw,16px) 32px;font-size:15px}
 
 /* Scroll-linked entrance: moves only, so nothing is ever hidden */
@@ -156,7 +173,7 @@ footer{background:var(--esp);color:var(--espSoft);padding:0 max(5vw,16px) 32px;f
 <nav><div class="wrap">
   <b>Adarsh Jha</b>
   <svg id="descent" viewBox="0 0 112 34" role="img" aria-label="Your place on the page, drawn as a falling loss curve"><path fill="none" stroke="#a8946f" stroke-width="2"/><path fill="none" stroke="#2348b0" stroke-width="2.5"/><circle r="5" fill="#2348b0"/></svg>
-  <a href="#models" class="opt">Models</a><a href="#projects" class="opt">Projects</a><a href="#work" class="opt">Work</a><a href="#match" class="opt">Job match</a><a href="#contact">Contact</a>
+  <a href="#projects" class="opt">Projects</a><a href="#work" class="opt">Work</a><a href="#match" class="opt">Job match</a><a href="#contact">Contact</a>
   <button id="motion" type="button" aria-pressed="false">Pause motion</button>
 </div></nav>
 
@@ -166,7 +183,7 @@ footer{background:var(--esp);color:var(--espSoft);padding:0 max(5vw,16px) 32px;f
     <div>
       <h1>Adarsh<br>Jha</h1>
       <p class="say">I build machine learning that business teams use, from sales forecasting to fraud detection. Now studying for an MSc in AI and Data Science in Frankfurt.</p>
-      <div class="row"><a class="btn pri" href="#models">Try my models</a><a class="btn" href="#contact">Contact me</a></div>
+      <div class="row"><a class="btn pri" href="#projects">See my projects</a><a class="btn" href="#contact">Contact me</a></div>
     </div>
     <div class="race">
       <p id="verdict" aria-live="polite">Three optimisers, one start point.</p>
@@ -191,82 +208,76 @@ footer{background:var(--esp);color:var(--espSoft);padding:0 max(5vw,16px) 32px;f
   </div>
 </div></section>
 
-<section class="band demos" id="models"><div class="wrap">
-  <h2 class="rise">Three problems I have worked on, rebuilt so you can play with them</h2>
-  <p class="lede">Each demo runs in your browser on made-up data. They show the method, not my employers' systems or results. Drag any 3D view to turn it.</p>
-
-  <article class="demo">
-    <div class="stage" id="v-fraud" role="img" aria-label="3D scatter of accounts with a plane separating suspected fraud"></div>
-    <div>
-      <h3 class="rise">Catch the fraud without annoying real customers</h3>
-      <p>The blue sheet is a model learning where to draw the line. Everything past it gets flagged. Move the threshold and see what each choice costs.</p>
-      <p class="mine">At Bharti Airtel I engineered these three kinds of feature for a fraud model, and evaluated it with precision and recall.</p>
-      <div class="ctl"><label for="thr">Flag an account when fraud risk is above <output id="thrO">50%</output><input type="range" id="thr" min="3" max="97" value="50"></label></div>
-      <dl class="nums"><div><dt>Precision</dt><dd id="prec">–</dd></div><div><dt>Recall</dt><dd id="rec">–</dd></div></dl>
-      <ul class="key" id="fkey"></ul>
-      <div class="row" style="margin-top:18px"><button id="retrain" type="button">Train it again</button></div>
+<section class="band demos" id="projects"><div class="wrap">
+  <h2 class="rise">Projects</h2>
+  <ul class="glance">
+    <li><a href="#fraud"><b>Fraud detection</b><span>Flags suspicious phone accounts</span><span class="soft">Bharti Airtel, data science internship</span></a></li>
+    <li><a href="#forecasting"><b>Sales forecasting</b><span>Predicts next year's monthly sales</span><span class="soft">Genpact, for The Coca-Cola Company</span></a></li>
+    <li><a href="#tumour"><b>Liver tumour segmentation</b><span>Finds tumours in CT scans</span><span class="soft">Deep learning research project</span></a></li>
+    <li><a href="#earthquake"><b>Earthquake Risk Analytics</b><span>Estimates earthquake risk and prices the insurance</span><span class="soft">University group project</span></a></li>
+    <li><a href="#ledger"><b>Threadwise Ledger</b><span>Closes a shop's books and shows its KPIs</span><span class="soft">MSc group project</span></a></li>
+  </ul>
+  <h3 class="group">From work and research</h3>
+  <article class="panel" id="fraud">
+    <header><h3>Fraud detection</h3><p>Bharti Airtel, data science internship</p><p class="data">Demo on made-up data</p></header>
+    <div class="body">
+      <div class="stage" id="v-fraud" role="img" aria-label="3D scatter of accounts with a plane separating suspected fraud"></div>
+      <div>
+        <dl class="what"><div><dt>What I did</dt><dd>Engineered three kinds of fraud signal for the model, and checked it with precision and recall.</dd></div><div><dt>Try it</dt><dd>Move the slider. Every account past the blue sheet gets flagged as fraud.</dd></div></dl><div class="ctl"><label for="thr">Flag an account when fraud risk is above <output id="thrO">50%</output><input type="range" id="thr" min="3" max="97" value="50"></label></div><dl class="nums"><div><dt>Precision</dt><dd id="prec">–</dd></div><div><dt>Recall</dt><dd id="rec">–</dd></div></dl><ul class="key" id="fkey"></ul><div class="row" style="margin-top:18px"><button id="retrain" type="button">Train it again</button></div>
+      </div>
     </div>
   </article>
-
-  <article class="demo flip">
-    <div class="stage" id="v-cast" role="img" aria-label="3D bars of monthly sales by year with a forecast year in blue"></div>
-    <div>
-      <h3 class="rise">Shape the sales history, get next year's forecast</h3>
-      <p>Four years of monthly sales, one row per year. The model tries 100 settings, keeps the one that best predicts year 4, then forecasts year 5 in blue.</p>
-      <p class="mine">I built a self-tuning forecasting app at VIT, then an ML sales forecasting model for The Coca-Cola Company's Brazil bottlers at Genpact.</p>
-      <div class="ctl">
+  <article class="panel" id="forecasting">
+    <header><h3>Sales forecasting</h3><p>Genpact, for The Coca-Cola Company</p><p class="data">Demo on made-up data</p></header>
+    <div class="body">
+      <div class="stage" id="v-cast" role="img" aria-label="3D bars of monthly sales by year with a forecast year in blue"></div>
+      <div>
+        <dl class="what"><div><dt>What I did</dt><dd>Built the machine learning forecast used by the company's Brazil bottlers. Before that, a self-tuning forecasting app at VIT.</dd></div><div><dt>Try it</dt><dd>Shape four years of sales with the sliders. The blue row is the forecast for year 5.</dd></div></dl><div class="ctl">
         <label for="trend">Growth per month <output id="trendO"></output><input type="range" id="trend" min="-5" max="20" value="8"></label>
         <label for="season">Seasonal swing <output id="seasonO"></output><input type="range" id="season" min="0" max="40" value="24"></label>
         <label for="noise">Randomness <output id="noiseO"></output><input type="range" id="noise" min="0" max="30" value="7"></label>
+      </div><dl class="nums"><div><dt>Average error on year 4</dt><dd id="mape">–</dd></div><div><dt>Year 5 against year 4</dt><dd id="yoy">–</dd></div></dl>
       </div>
-      <dl class="nums"><div><dt>Average error on year 4</dt><dd id="mape">–</dd></div><div><dt>Year 5 against year 4</dt><dd id="yoy">–</dd></div></dl>
     </div>
   </article>
-
-  <article class="demo">
-    <div class="stage" id="v-scan" role="img" aria-label="3D stack of scan slices with the chosen slice pulled out"></div>
-    <div>
-      <h3 class="rise">Be the segmentation model for a minute</h3>
-      <p>Paint over the tumour, the darker patch inside the liver. Your marking is scored the way a model's would be.</p>
-      <p class="mine">I built a U-Net that segments liver tumours in CT scans, scored with Dice, IoU, precision and recall, and wrote it up in a research paper.</p>
-      <canvas id="ct" width="384" height="384" role="img" aria-label="Scan slice to paint on"></canvas>
+  <article class="panel" id="tumour">
+    <header><h3>Liver tumour segmentation</h3><p>Deep learning research project</p><p class="data">Computer-generated scan, not patient data</p></header>
+    <div class="body">
+      <div class="stage" id="v-scan" role="img" aria-label="3D stack of scan slices with the chosen slice pulled out"></div>
+      <div>
+        <dl class="what"><div><dt>What I did</dt><dd>Built a U-Net model that marks liver tumours in CT scans, and wrote it up in a research paper.</dd></div><div><dt>Try it</dt><dd>Paint over the darker patch inside the liver. Your score shows how closely you match it.</dd></div></dl><canvas id="ct" width="384" height="384" role="img" aria-label="Scan slice to paint on"></canvas>
       <div class="ctl" style="margin-top:8px"><label for="slice">Slice <output id="sliceO"></output><input type="range" id="slice" min="1" max="14" value="7"></label></div>
       <div class="row"><button id="brush" type="button" aria-pressed="true">Paint</button><button id="erase" type="button" aria-pressed="false">Erase</button><button id="ctclear" type="button">Clear</button><button id="answer" type="button" aria-pressed="false">Show answer</button></div>
       <dl class="nums"><div><dt>Dice</dt><dd id="dice">–</dd></div><div><dt>IoU</dt><dd id="iou">–</dd></div></dl>
       <p id="cts" class="soft" style="font-size:15px;margin-top:10px"></p>
+
+      </div>
     </div>
   </article>
 </div></section>
 
-<section class="band dark" id="projects"><div class="wrap">
-  <h2 class="rise">Projects</h2>
-  <p class="lede">Unlike the demos above, these two show the projects' actual results.</p>
-
-  <article class="demo">
-    <div class="stage" id="v-globe" role="img" aria-label="3D globe with a bar for each of 722 regions, taller where a strong earthquake in 2026 is more likely"></div>
-    <div>
-      <h3 class="rise">How likely is a strong earthquake in 2026, and what should cover cost?</h3>
-      <p>Each bar is one region's chance of at least one magnitude 6 or stronger earthquake in 2026, learned from 28,557 earthquakes since 1965. Pick a city, or tap any bar.</p>
-      <p id="where" aria-live="polite"></p>
-      <div class="row" id="cities" style="margin-top:14px"></div>
-      <p class="mine" style="margin-top:22px">We compared five models. Random Forest ranked best with a ROC-AUC of 0.892, yet improved the Brier score by only about 1% over each region's own history. The map uses the logistic model. Prices are illustrative.</p>
-      <p class="mine">Group project for a university Data Analytics course. Python, scikit-learn, Streamlit. <a href="https://github.com/adarshjha1407/earthquake-risk-analytics" target="_blank" rel="noopener">See the code on GitHub</a></p>
+<section class="band dark" id="university"><div class="wrap">
+  <h3 class="group">From university</h3>
+  <article class="panel" id="earthquake">
+    <header><h3>Earthquake Risk Analytics</h3><p>University group project</p><p class="data">Real project results</p></header>
+    <div class="body">
+      <div class="stage" id="v-globe" role="img" aria-label="3D globe with a bar for each of 722 regions, taller where a strong earthquake in 2026 is more likely"></div>
+      <div>
+        <dl class="what"><div><dt>What it is</dt><dd>Estimates each region's chance of a magnitude 6 or stronger earthquake in 2026, then turns it into an insurance price.</dd></div><div><dt>Try it</dt><dd>Pick a city or tap a bar. Taller bars mean a strong earthquake is more likely.</dd></div></dl><p id="where" aria-live="polite"></p>
+        <div class="row" id="cities" style="margin-top:14px"></div>
+        <dl class="what"><div><dt>Result</dt><dd>Five models compared on 28,557 earthquakes. The best reached a ROC-AUC of 0.892, but its Brier score was only about 1% better than using each region's own history.</dd></div><div><dt>Built with</dt><dd>Python, scikit-learn, Streamlit. <a href="https://github.com/adarshjha1407/earthquake-risk-analytics" target="_blank" rel="noopener">See the code</a></dd></div><div><dt>Note</dt><dd>The globe shows the logistic model. Prices are illustrative.</dd></div></dl>
+      </div>
     </div>
   </article>
-
-  <article class="demo flip">
-    <div class="stage" id="v-ledger" role="img" aria-label="3D bars for twelve months of revenue, ad spend and operating profit, with losses sinking below the floor"></div>
-    <div>
-      <h3 class="rise">Twelve monthly closes, and the dashboard that shows where the profit went</h3>
-      <p>Threadwise Ledger takes a small clothing shop from raw transactions to closed books, then to a dashboard of 67 KPIs. Slide through the year and watch profit sink through the floor as ad spend climbs.</p>
-      <div class="ctl"><label for="lmon">Month <output id="lmonO"></output><input type="range" id="lmon" min="0" max="11" value="11"></label></div>
-      <dl class="nums"><div><dt>Revenue</dt><dd id="lrev"></dd></div><div><dt>Ad spend</dt><dd id="lads"></dd></div><div><dt>Operating profit</dt><dd id="lpro"></dd></div></dl>
-      <p id="lroas" style="margin-top:12px" aria-live="polite"></p>
-      <p class="mine" style="margin-top:22px">Every month passes 41 accounting checks. A month with bad data is blocked, and the message names the exact file, sheet, row and field. A built-in assistant answers questions from the published results only.</p>
-      <p class="mine">Group project of four for my MSc, on a simulated business. Python, FastAPI, JavaScript and the Gemini API, developed with Claude Code.</p>
+  <article class="panel" id="ledger">
+    <header><h3>Threadwise Ledger</h3><p>MSc group project</p><p class="data">Real project results, simulated business</p></header>
+    <div class="body">
+      <div class="stage" id="v-ledger" role="img" aria-label="3D bars for twelve months of revenue, ad spend and operating profit, with losses sinking below the floor"></div>
+      <div>
+        <dl class="what"><div><dt>What it is</dt><dd>Turns a clothing shop's raw transactions into closed monthly books and a dashboard of 67 KPIs.</dd></div><div><dt>Try it</dt><dd>Slide through the year. Profit sinks below the floor as ad spend climbs.</dd></div></dl><div class="ctl"><label for="lmon">Month <output id="lmonO"></output><input type="range" id="lmon" min="0" max="11" value="11"></label></div><dl class="nums"><div><dt>Revenue</dt><dd id="lrev"></dd></div><div><dt>Ad spend</dt><dd id="lads"></dd></div><div><dt>Operating profit</dt><dd id="lpro"></dd></div></dl><p id="lroas" style="margin-top:12px" aria-live="polite"></p><dl class="what"><div><dt>Result</dt><dd>Twelve months closed, each passing 41 accounting checks.</dd></div><div><dt>Built with</dt><dd>Python, FastAPI, JavaScript and the Gemini API, developed with Claude Code.</dd></div></dl>
+      </div>
     </div>
   </article>
-
 </div></section>
 
 <section class="band work" id="work"><div class="wrap">
