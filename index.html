@@ -13,7 +13,7 @@
 <meta property="og:url" content="https://adarshjha1407.github.io/">
 <meta property="og:image" content="https://adarshjha1407.github.io/preview.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="claude:search" content="An interactive 3D portfolio website for a machine learning and data science student and former lead business analyst. Visitors race optimisers down a 3D loss landscape, draw a digit for a live neural network, tune a fraud model and a sales forecast, turn a globe of earthquake risk, mark a tumour on a synthetic scan, and match a job ad to the CV. Warm professional beige with espresso bands and one blue accent. Also known as a personal homepage, CV site or resume website.">
+<meta name="claude:search" content="An interactive 3D portfolio website for a machine learning and data science student and former lead business analyst. Visitors race optimisers down a 3D loss landscape, draw a digit for a live neural network, tune a fraud model and a sales forecast, turn a globe of earthquake risk, step through a year of business results, mark a tumour on a synthetic scan, and match a job ad to the CV. Warm professional beige with espresso bands and one blue accent. Also known as a personal homepage, CV site or resume website.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -72,6 +72,7 @@ nav button{white-space:nowrap;min-height:44px;padding:0 14px;font-size:15px;bord
 .dark .soft,.dark .lede{color:var(--espSoft)}
 .dark :focus-visible{outline-color:var(--espBlue)}
 .dark button{border-color:#7d6b57}
+.dark input[type=range]{background-image:linear-gradient(#a8937a,#a8937a)}
 .dark .demo .mine,.dark .nums dt{color:var(--espSoft)}
 .dark button[aria-pressed=true]{background:var(--espInk);color:var(--esp)}
 .dark a:not(.btn){color:var(--espBlue)}
@@ -90,6 +91,7 @@ nav button{white-space:nowrap;min-height:44px;padding:0 14px;font-size:15px;bord
 .demos{background:var(--cream)}
 .demo{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center;margin-top:clamp(56px,7vw,104px)}
 .demo.flip .stage{order:2}
+@media(min-width:861px){.demo.flip{grid-template-columns:minmax(0,1fr) minmax(0,1.55fr)}}
 .demo .stage{height:clamp(360px,42vw,540px)}
 .demo h3+p{margin-top:14px}
 .demo .mine{margin-top:12px;color:var(--soft)}
@@ -242,7 +244,7 @@ footer{background:var(--esp);color:var(--espSoft);padding:0 max(5vw,16px) 32px;f
 
 <section class="band dark" id="projects"><div class="wrap">
   <h2 class="rise">Projects</h2>
-  <p class="lede">Unlike the demos above, this globe shows the project's real published forecast.</p>
+  <p class="lede">Unlike the demos above, these two show the projects' actual results.</p>
 
   <article class="demo">
     <div class="stage" id="v-globe" role="img" aria-label="3D globe with a bar for each of 722 regions, taller where a strong earthquake in 2026 is more likely"></div>
@@ -253,6 +255,19 @@ footer{background:var(--esp);color:var(--espSoft);padding:0 max(5vw,16px) 32px;f
       <div class="row" id="cities" style="margin-top:14px"></div>
       <p class="mine" style="margin-top:22px">We compared five models. Random Forest ranked best with a ROC-AUC of 0.892, yet improved the Brier score by only about 1% over each region's own history. The map uses the logistic model. Prices are illustrative.</p>
       <p class="mine">Group project for a university Data Analytics course. Python, scikit-learn, Streamlit. <a href="https://github.com/adarshjha1407/earthquake-risk-analytics" target="_blank" rel="noopener">See the code on GitHub</a></p>
+    </div>
+  </article>
+
+  <article class="demo flip">
+    <div class="stage" id="v-ledger" role="img" aria-label="3D bars for twelve months of revenue, ad spend and operating profit, with losses sinking below the floor"></div>
+    <div>
+      <h3 class="rise">Twelve monthly closes, and the dashboard that shows where the profit went</h3>
+      <p>Threadwise Ledger takes a small clothing shop from raw transactions to closed books, then to a dashboard of 67 KPIs. Slide through the year and watch profit sink through the floor as ad spend climbs.</p>
+      <div class="ctl"><label for="lmon">Month <output id="lmonO"></output><input type="range" id="lmon" min="0" max="11" value="11"></label></div>
+      <dl class="nums"><div><dt>Revenue</dt><dd id="lrev"></dd></div><div><dt>Ad spend</dt><dd id="lads"></dd></div><div><dt>Operating profit</dt><dd id="lpro"></dd></div></dl>
+      <p id="lroas" style="margin-top:12px" aria-live="polite"></p>
+      <p class="mine" style="margin-top:22px">Every month passes 41 accounting checks. A month with bad data is blocked, and the message names the exact file, sheet, row and field. A built-in assistant answers questions from the published results only.</p>
+      <p class="mine">Group project of four for my MSc, on a simulated business. Python, FastAPI, JavaScript and the Gemini API, developed with Claude Code.</p>
     </div>
   </article>
 
@@ -705,6 +720,27 @@ $('v-globe').addEventListener('pointerdown',()=>spin=false);
 document.querySelectorAll('#cities button').forEach((b,i)=>b.onclick=()=>{spin=false;const q=findQ(CITY[i]);choose(q);globe.face?globe.face(q):globe.want=q;kick()});
 choose(findQ(CITY[0]));
 
+/* ---------- Threadwise Ledger: the project's own monthly results (simulated business) ---------- */
+const LED={rev:[5585.94,6953.15,9981.73,10951.97,11291.98,11280.48,11956.81,10905.01,11447.19,10756.7,10692.43,11170.35],ads:[770,1100,1200,1647.32,2143.86,2871.54,3362.17,4079.63,4524.28,5276.41,5738.92,6467.35],pro:[-1896.29,-760.04,888.71,965.31,655.2,-35.72,-162.27,-1455.62,-1612.65,-2771.55,-3223.78,-3704.42],roas:[5.11,4.53,6.39,5.38,3.76,2.74,2.51,1.9,1.65,1.12,1.16,.83]};
+const LM=['Oct 2026','Nov 2026','Dec 2026','Jan 2027','Feb 2027','Mar 2027','Apr 2027','May 2027','Jun 2027','Jul 2027','Aug 2027','Sep 2027'],eur=x=>(x<0?'−':'')+'€'+Math.abs(Math.round(x)).toLocaleString('en-GB');
+let lm=11;
+function ledger(){lm=+$('lmon').value;$('lmonO').textContent=LM[lm];$('lrev').textContent=eur(LED.rev[lm]);$('lads').textContent=eur(LED.ads[lm]);$('lpro').textContent=eur(LED.pro[lm]);$('lroas').textContent=`Each €1 of ads brought in €${LED.roas[lm].toFixed(2)} of revenue from paid orders.`;kick()}
+$('lmon').oninput=ledger;ledger();
+view('v-ledger',{yaw:-.38,pitch:.2,dist:13.2,fov:30,sway:.1,fit:1.42,span:6,look:[-.35,.75,0],amb:1,sun:2.4,under:0x6a5642,light:[5,8,5]},v=>{
+  const m=instanced(new THREE.BoxGeometry(.42,1,.8),36,{roughness:.55}),d=dummy(),h=new Array(36).fill(0),X=i=>(i-5.5)*.58,Zr=[-1.35,0,1.35],K=1/3500;v.scene.add(m);
+  const floor=new THREE.Mesh(new THREE.BoxGeometry(7.3,.05,4.3),new THREE.MeshStandardMaterial({color:0xc9b089,transparent:true,opacity:.22,roughness:.4,depthWrite:false}));v.scene.add(floor);
+  v.scene.add(new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(7.3,.05,4.3)),new THREE.LineBasicMaterial({color:0x8d7657})));
+  ['Revenue','Ad spend','Profit'].forEach((t,i)=>{const s=label(t,.36,'#f3e9d8');s.position.set(-4.35,.12,Zr[i]);v.scene.add(s)});
+  const tag=LM.map(t=>{const s=label(t,.38,'#ffffff');s.visible=false;v.scene.add(s);return s});
+  const base=['#d8c399','#b98d55','#f6ecd9'].map(C),on=C('#7fa2ff'),col=Array.from({length:36},(_,i)=>base[i/12|0].clone()),rows=[LED.rev,LED.ads,LED.pro];let clock=0;
+  return dt=>{
+    clock+=dt;const k=ease(dt,6);
+    for(let i=0;i<36;i++){const a=i%12,b=i/12|0;if(calm||clock>a*.07+b*.25)h[i]+=(rows[b][a]*K-h[i])*k;const y=Math.abs(h[i])<.012?.012:h[i];d.position.set(X(a),y/2,Zr[b]);d.scale.set(a===lm?1.2:1,Math.abs(y),1);d.updateMatrix();m.setMatrixAt(i,d.matrix);m.setColorAt(i,col[i].lerp(a===lm?on:base[b],calm?1:ease(dt,10)))}
+    tag.forEach((s,i)=>{s.visible=i===lm;s.position.set(X(i),Math.max(.1,h[24+i])+.32,1.9)});
+    m.instanceMatrix.needsUpdate=m.instanceColor.needsUpdate=true;
+  };
+});
+
 /* ---------- Minutes towers ---------- */
 const tw=view('v-towers',{yaw:-.28,pitch:.2,dist:16.5,fov:30,sway:.1,fit:1.32,span:8,look:[0,2.35,0],light:[-5,10,7],tap(v){v.reset?.()}},v=>{
   const sets=[[40,-4.5,'#8b6d45','40 min'],[3,-2.3,'#2348b0','3 min'],[80,1.9,'#8b6d45','80 min'],[60,4.1,'#2348b0','60 min']],TH=.062,N=183,d=dummy(),m=instanced(new THREE.BoxGeometry(1.5,TH*.74,1.5),N,{roughness:.8}),it=[];v.scene.add(m);
@@ -740,6 +776,7 @@ const CV=[
  ['Excel',/excel\b/i,'Listed tool'],['Git',/\bgit(hub|lab)?\b/i,'Listed tool'],
  ['Fraud detection',/fraud|anomal|betrug/i,'Fraud features and precision and recall evaluation at Bharti Airtel'],
  ['Risk and insurance',/\brisk|insur|versicherung|actuar|underwrit/i,'Earthquake probabilities for 722 regions turned into illustrative insurance premiums (group project)'],
+ ['Accounting and finance',/accounting|financ|controlling|buchhalt|bookkeep|fp&a|month.?end/i,'Twelve monthly closes and a 67-KPI management dashboard for a simulated business (MSc group project)'],
  ['Data quality and ETL',/\betl\b|data quality|data pipeline|validation/i,'Validation cut from 40 minutes to 3 for Circana'],
  ['Automation',/automat/i,'Two Genpact tools saving about 3,800 hours a year together'],
  ['Feature engineering',/feature/i,'Recharge, location and usage features at Bharti Airtel'],
@@ -774,7 +811,7 @@ const place=()=>{const p=clamp(scrollY/Math.max(1,document.documentElement.scrol
 addEventListener('scroll',place,{passive:true});place();
 }
 </script>
-<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),ids=['ad','thr','trend','season','noise','slice'],was={},t={};for(const i of ids)was[i]=$(i).value;
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),ids=['ad','thr','trend','season','noise','slice','lmon'],was={},t={};for(const i of ids)was[i]=$(i).value;
 /* keep a visitor's text and slider positions when the page updates */
 addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>ids.filter(i=>t[i]).map(i=>[i,was[i],$(i).value]))},true);
 h?.ready(d=>{if(Array.isArray(d))for(const[i,a,b]of d){const e=$(i);if(e&&was[i]===a){e.value=b;e.dispatchEvent(new Event('input',{bubbles:true}))}}})</script>
