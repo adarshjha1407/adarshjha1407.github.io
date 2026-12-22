@@ -13,7 +13,7 @@
 <meta property="og:url" content="https://adarshjha1407.github.io/">
 <meta property="og:image" content="https://adarshjha1407.github.io/preview.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="claude:search" content="An interactive 3D portfolio website for a machine learning and data science student and former lead business analyst. Visitors race optimisers down a 3D loss landscape, draw a digit for a live neural network, tune a fraud model and a sales forecast, mark a tumour on a synthetic scan, and match a job ad to the CV. Warm professional beige with espresso bands and one blue accent. Also known as a personal homepage, CV site or resume website.">
+<meta name="claude:search" content="An interactive 3D portfolio website for a machine learning and data science student and former lead business analyst. Visitors race optimisers down a 3D loss landscape, draw a digit for a live neural network, tune a fraud model and a sales forecast, turn a globe of earthquake risk, mark a tumour on a synthetic scan, and match a job ad to the CV. Warm professional beige with espresso bands and one blue accent. Also known as a personal homepage, CV site or resume website.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -51,7 +51,7 @@ nav a:hover{text-decoration:underline}
 nav button{white-space:nowrap;min-height:44px;padding:0 14px;font-size:15px;border-color:var(--line)}
 #descent{width:112px;height:34px;flex:none;overflow:visible}
 @media(max-width:900px){#descent{display:none}}
-@media(max-width:680px){nav .wrap{gap:18px}nav .opt{display:none}}
+@media(max-width:800px){nav .wrap{gap:18px}nav .opt{display:none}}
 
 .hero{position:relative;min-height:min(860px,calc(100svh - 62px));padding:0 max(5vw,16px);display:flex;background:linear-gradient(#e7dbc6,#dccdb2)}
 .hero .stage{position:absolute;inset:0;cursor:crosshair}
@@ -72,6 +72,14 @@ nav button{white-space:nowrap;min-height:44px;padding:0 14px;font-size:15px;bord
 .dark .soft,.dark .lede{color:var(--espSoft)}
 .dark :focus-visible{outline-color:var(--espBlue)}
 .dark button{border-color:#7d6b57}
+.dark .demo .mine,.dark .nums dt{color:var(--espSoft)}
+.dark button[aria-pressed=true]{background:var(--espInk);color:var(--esp)}
+.dark a:not(.btn){color:var(--espBlue)}
+.more{margin-top:clamp(56px,7vw,96px)}
+.more li{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:6px clamp(24px,5vw,72px);padding:26px 0;border-top:1px solid #5b4a3a}
+.more h3{font-size:22px}
+@media(max-width:720px){.more li{grid-template-columns:1fr}}
+#where{font-size:clamp(19px,1.7vw,22px);font-weight:500;line-height:1.35;margin-top:22px;min-height:4.05em}
 .net{display:grid;grid-template-columns:minmax(0,270px) minmax(0,1fr);gap:clamp(20px,4vw,56px);margin-top:40px;align-items:center}
 .net .stage{height:clamp(380px,46vw,580px)}
 #pad{width:100%;max-width:270px;aspect-ratio:1;display:block;background:#f6f0e4;border-radius:10px;touch-action:none;cursor:crosshair}
@@ -150,7 +158,7 @@ footer{background:var(--esp);color:var(--espSoft);padding:0 max(5vw,16px) 32px;f
 <nav><div class="wrap">
   <b>Adarsh Jha</b>
   <svg id="descent" viewBox="0 0 112 34" role="img" aria-label="Your place on the page, drawn as a falling loss curve"><path fill="none" stroke="#a8946f" stroke-width="2"/><path fill="none" stroke="#2348b0" stroke-width="2.5"/><circle r="5" fill="#2348b0"/></svg>
-  <a href="#models" class="opt">Models</a><a href="#work" class="opt">Work</a><a href="#match" class="opt">Job match</a><a href="#contact">Contact</a>
+  <a href="#models" class="opt">Models</a><a href="#projects" class="opt">Projects</a><a href="#work" class="opt">Work</a><a href="#match" class="opt">Job match</a><a href="#contact">Contact</a>
   <button id="motion" type="button" aria-pressed="false">Pause motion</button>
 </div></nav>
 
@@ -230,6 +238,27 @@ footer{background:var(--esp);color:var(--espSoft);padding:0 max(5vw,16px) 32px;f
       <p id="cts" class="soft" style="font-size:15px;margin-top:10px"></p>
     </div>
   </article>
+</div></section>
+
+<section class="band dark" id="projects"><div class="wrap">
+  <h2 class="rise">Projects</h2>
+  <p class="lede">Unlike the demos above, this globe shows the project's real published forecast.</p>
+
+  <article class="demo">
+    <div class="stage" id="v-globe" role="img" aria-label="3D globe with a bar for each of 722 regions, taller where a strong earthquake in 2026 is more likely"></div>
+    <div>
+      <h3 class="rise">How likely is a strong earthquake in 2026, and what should cover cost?</h3>
+      <p>Each bar is one region's chance of at least one magnitude 6 or stronger earthquake in 2026, learned from 28,557 earthquakes since 1965. Pick a city, or tap any bar.</p>
+      <p id="where" aria-live="polite"></p>
+      <div class="row" id="cities" style="margin-top:14px"></div>
+      <p class="mine" style="margin-top:22px">We compared five models. Random Forest ranked best with a ROC-AUC of 0.892, yet improved the Brier score by only about 1% over each region's own history. The map uses the logistic model. Prices are illustrative.</p>
+      <p class="mine">Group project for a university Data Analytics course. Python, scikit-learn, Streamlit. <a href="https://github.com/adarshjha1407/earthquake-risk-analytics" target="_blank" rel="noopener">See the code on GitHub</a></p>
+    </div>
+  </article>
+
+  <ul class="more">
+    <li><div><h3>Library management system</h3></div><p>A SQL and ASP.NET database with unique book codes and automated email notifications.</p></li>
+  </ul>
 </div></section>
 
 <section class="band work" id="work"><div class="wrap">
@@ -637,6 +666,45 @@ view('v-scan',{yaw:.55,pitch:.42,dist:12.6,fov:30,sway:.16,fit:1.25,span:5,look:
   };
 });
 
+/* ---------- Earthquake globe: 2026 forecast from the project's published results ---------- */
+const LAND='AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPCf//8HAAAAAAAAAAAAAAAAyPzz//8A4AAAAAADAAAAAACAlAnw//8AAAAAB4AfAAAAAADAAywA/P8AAABgAP4fAAEAAQIAPvYH+H8AAABguP//7x8A4P//K9wc+B8AgH+g1///////z////z98+AMC4L/8////////AP///684+AAB8P7///////9/wP///wMGcAAAfP7//////38fgAf+/wd+AAAAfP7//////wEBAAH4/x9+AABAKP//////f8ABAADw/3//AQCw+P///////8AAAADg////AwDA/////////wAAAADA//8vBwDA/////////wAAAADA//8/AACA/6/v////fwAAAADA//8PAACA1wf3////PwIAAADA//8HAADwYW/P////DwEAAACA//8DAADwQPnP//9/BAEAAACA//8DAAAAD+D/////yAAAAAAA/v8BAADgD8D/////IAAAAAAA+n8AAADwf9f/////AQAAAAAA/IMAAADw///3////AQAAAAAA8IEAAAD8/7/P////AAAAAAAA4AEAAAD8/79/+P9/AQAAAAAAwBEAAAD+/3//8OcHAAAAAAAAwBsYAAD8/39/4MMLAAAAAAAAAB4AAAD+//8e4IEHAQAAAAAAAHAAAAD+//8HwIAPAwAAAAAAAAAUAAD8//8JwIAGAAAAAAAAAID+AAD4//8PAIAABAAAAAAAAAD+AQDw/f8PAAEBAAAAAAAAAAD+DwAA8P8HAIBhAAAAAAAAAAD/DwAA8P8DAABzAAAAAAAAAAD/PwAA8P8BAABzMQAAAAAAAAD//wEA8P8AAAACwQMAAAAAAAD//wMA4P8AAAAEgAcAAAAAAAD//wMA4P8AAACABQEAAAAAAAD+/wEA4P8AAAAAAAAAAAAAAAD+/wAA4P8IAAAAMAAAAAAAAAD4/wAA4P8MAAAAfgIAAAAAAADw/wAA4D8MAAAA/gcAAAAAAADw/wAA4D8GAADA/w8AAAAAAADwPwAAwD8GAADg/w8AAAAAAADwHwAAwB8AAADg/x8AAAAAAAD4DwAAgB8AAADA/x8AAAAAAAD4DwAAgA8AAADA/x8AAAAAAAD4BwAAgAMAAADAwx8AAAAAAAD4AQAAAAAAAAAAAA8AAAAAAAD4AAAAAAAAAAAAAARAAAAAAAA8AAAAAAAAAAAAAAQgAAAAAAA4AAAAAAAAAAAAAAAQAAAAAAAcAAAAAAAAAAAAAAAIAAAAAAAcAAAAAAAAAAAAAAAAAAAAAAAMAQAAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAABAAAAAAABgAAAiAAAAAAAAAAAgAAAAACD+j////x8AAAAAAAB8AACg////5/////8PAACAgP/9AAD+//////////8HAMD///8PAMD///////////8BgPz///8BcPz///////////8HAPz///8fAP7///////////8AAPj///////////////////8P////////////////////////////////////////////////',QUAKE='-2 -22 1061,-2 -27 207,-2 -3 918,-2 -15 2219,-2 -16 1867,-2 -17 304,-2 20 2655,-2 21 3217,-2 22 3850,-2 23 3946,-2 24 5030,-2 25 7281,-2 26 4950,-2 27 211,-2 28 1292,-2 29 8063,-2 30 9080,-2 31 6826,-2 32 911,-2 5 231,-2 6 530,-2 7 361,-2 13 1331,-2 14 253,-2 18 209,-2 19 302,-3 -22 205,-3 -23 553,-3 -26 208,-3 -3 951,-3 -35 1053,-3 -36 2067,-3 -14 229,-3 -15 1831,-3 -16 2713,-3 21 223,-3 22 545,-3 23 1511,-3 24 1256,-3 25 205,-3 30 332,-3 31 210,-3 32 6865,-3 33 9119,-3 34 542,-3 35 212,-3 4 205,-3 5 205,-3 6 220,-3 8 218,-3 13 834,-3 15 208,-3 18 218,-3 19 214,-4 -24 231,-4 -27 202,-4 -3 627,-4 -35 8925,-4 -36 8998,-4 -13 421,-4 -14 2250,-4 -15 4672,-4 -16 647,-4 24 334,-4 26 217,-4 33 8851,-4 34 854,-4 35 3305,-4 5 204,-4 8 202,-4 9 204,-4 13 1137,-4 17 204,-4 18 210,-5 -2 200,-5 -23 1919,-5 -24 496,-5 -26 209,-5 -3 396,-5 -35 6287,-5 -36 9119,-5 -13 637,-5 -14 6403,-5 -15 2397,-5 24 200,-5 25 209,-5 26 200,-5 32 200,-5 33 6785,-5 34 7944,-5 35 4542,-5 6 392,-5 7 200,-5 9 279,-5 16 378,-6 -21 201,-6 -22 208,-6 -23 1835,-6 -24 341,-6 -3 686,-6 -30 197,-6 -36 8726,-6 -13 2550,-6 -14 1770,-6 -15 5167,-6 26 199,-6 30 197,-6 33 197,-6 34 203,-6 35 3262,-6 5 207,-6 12 391,-6 13 388,-6 14 676,-6 15 293,-6 16 201,-7 -22 959,-7 -23 500,-7 -3 509,-7 -36 8129,-7 -4 199,-7 -5 195,-7 -10 195,-7 -14 2094,-7 -15 6725,-7 22 195,-7 23 206,-7 3 200,-7 30 195,-7 33 195,-7 35 1293,-7 10 198,-7 11 1172,-7 12 201,-7 15 208,-7 16 198,-8 -20 1894,-8 -21 1980,-8 -22 1011,-8 -23 950,-8 -3 193,-8 -36 664,-8 -4 2463,-8 -5 196,-8 -15 3871,-8 -16 288,-8 -19 1218,-8 34 575,-8 35 3307,-8 8 193,-8 9 904,-8 10 968,-8 15 1417,-8 17 198,-9 -21 190,-9 -24 190,-9 -4 854,-9 -15 673,-9 -16 1080,-9 -17 562,-9 -18 702,-9 -19 374,-9 23 190,-9 24 273,-9 31 194,-9 33 298,-9 34 1620,-9 35 298,-9 7 810,-9 8 1088,-9 9 190,-9 15 450,-9 16 489,-9 17 578,-9 18 364,-10 -2 277,-10 -21 188,-10 -23 829,-10 -24 464,-10 -3 590,-10 -4 198,-10 -15 209,-10 -16 693,-10 -17 190,-10 -19 188,-10 20 386,-10 21 262,-10 22 195,-10 23 825,-10 24 277,-10 25 540,-10 27 188,-10 32 1142,-10 33 1462,-10 6 753,-10 7 223,-10 14 188,-10 15 188,-10 17 191,-10 19 2091,-11 -2 186,-11 -23 308,-11 -24 501,-11 -26 450,-11 -27 1634,-11 -28 1450,-11 -3 186,-11 -30 262,-11 -6 193,-11 -7 188,-11 -8 189,-11 -1 277,-11 -10 200,-11 -11 202,-11 -12 195,-11 -13 189,-11 -15 200,-11 -16 188,-11 0 511,-11 2 524,-11 21 189,-11 22 372,-11 24 186,-11 26 186,-11 27 1697,-11 28 970,-11 29 295,-11 3 560,-11 31 1659,-11 32 627,-11 4 375,-11 5 811,-11 8 186,-11 1 1313,-11 14 188,-1 -21 1881,-1 -22 1068,-1 -23 210,-1 -3 943,-1 -4 2403,-1 -5 1547,-1 -1 210,-1 -13 210,-1 -15 213,-1 -16 3298,-1 -17 2114,-1 -19 306,-1 2 297,-1 20 4732,-1 21 317,-1 23 1532,-1 24 4348,-1 25 5579,-1 26 4409,-1 27 6293,-1 28 5246,-1 29 5918,-1 30 7366,-1 31 416,-1 35 234,-1 4 210,-1 5 221,-1 6 295,-1 7 214,-1 13 999,-1 14 361,-1 16 219,-1 17 683,-1 18 455,-1 19 3328,-12 -2 709,-12 -25 2274,-12 -26 2213,-12 -27 187,-12 -28 275,-12 -29 3797,-12 -3 422,-12 -30 364,-12 -31 468,-12 -4 495,-12 -5 2326,-12 -6 8534,-12 -7 602,-12 -8 189,-12 -1 215,-12 -10 187,-12 -12 185,-12 -13 805,-12 -14 1470,-12 29 2829,-12 30 362,-12 31 1809,-12 32 187,-13 -32 268,-13 -33 740,-13 -34 277,-13 -35 181,-13 -4 279,-13 -5 935,-13 -6 1964,-13 -7 279,-13 -8 678,-13 -9 265,-13 -10 293,-13 -11 277,-13 -12 1004,-13 -13 741,-13 -14 185,-13 29 291,-13 30 2329,-13 31 802,-13 32 678,-13 33 681,-13 34 452,-13 35 185,-14 -36 616,-14 -17 182,-14 22 179,-14 35 461,-15 34 177,-16 -30 175,0 -20 415,0 -21 319,0 -4 433,0 -5 210,0 -6 3006,0 -7 580,0 -15 1293,0 -16 2923,0 -17 616,0 -18 936,0 -19 436,0 20 446,0 23 975,0 24 5618,0 25 8948,0 26 489,0 28 213,0 29 225,0 3 212,0 5 213,0 6 223,0 12 226,0 13 314,0 14 210,0 16 213,0 17 218,0 18 700,0 19 5508,2 -20 208,2 -21 402,2 -3 208,2 -5 205,2 -9 1272,2 -10 485,2 -12 303,2 -13 1596,2 -14 233,2 -15 214,2 -16 212,2 -17 474,2 -18 6125,2 -19 6527,2 22 205,2 23 466,2 24 5198,2 25 3063,2 26 205,2 27 528,2 28 5043,2 29 2555,2 6 205,2 7 291,2 8 557,2 9 772,2 10 700,2 11 1150,2 17 205,2 18 1529,2 19 245,3 -20 3861,3 -21 2993,3 -22 3477,3 -24 202,3 -32 888,3 -6 206,3 -10 696,3 -11 208,3 -12 831,3 -13 1926,3 -14 1455,3 -15 616,3 -16 1053,3 -17 856,3 -18 736,3 -19 3647,3 23 262,3 24 4430,3 28 420,3 29 4778,3 6 202,3 7 285,3 8 212,3 11 202,3 14 208,3 15 206,3 16 202,3 17 210,3 18 208,3 19 484,4 -20 200,4 -22 2082,4 -23 222,4 -24 203,4 -32 205,4 -6 203,4 -10 643,4 -13 442,4 -14 202,4 -15 279,4 20 526,4 21 200,4 22 202,4 23 291,4 24 8066,4 25 747,4 28 3242,4 29 1348,4 12 206,4 13 200,4 14 209,4 16 200,4 17 200,4 18 1788,4 19 1699,5 -22 231,5 -23 1438,5 -6 197,5 -9 1364,5 -10 203,5 -14 201,5 -18 197,5 20 899,5 24 688,5 25 5101,5 26 2804,5 27 2444,5 28 3834,5 6 308,5 7 197,5 10 1051,5 11 2061,5 12 454,5 13 702,5 14 199,5 15 197,5 16 556,5 17 1107,5 18 1034,5 19 516,6 -21 195,6 -23 310,6 -24 623,6 -25 195,6 -8 420,6 -9 302,6 -1 197,6 2 195,6 20 782,6 21 210,6 23 197,6 24 202,6 25 289,6 26 3985,6 27 4314,6 28 4578,6 3 195,6 4 215,6 5 801,6 6 208,6 7 195,6 9 941,6 10 214,6 11 637,6 12 947,6 13 993,6 14 862,6 15 230,6 16 367,6 17 942,6 18 654,6 19 993,7 -2 193,7 -20 269,7 -23 195,7 -24 1470,7 -25 235,7 -3 218,7 -4 283,7 -5 207,7 -6 211,7 -7 281,7 -8 724,7 -1 367,7 -16 193,7 0 233,7 2 354,7 20 773,7 22 204,7 23 256,7 25 273,7 26 376,7 27 2563,7 28 8798,7 3 427,7 4 3203,7 5 3419,7 6 465,7 7 2140,7 8 1333,7 9 459,7 1 360,7 10 226,7 11 304,7 12 262,7 13 1004,7 14 6091,7 15 698,7 16 516,7 17 222,7 18 296,7 19 452,8 -23 293,8 -25 893,8 -26 3708,8 -27 273,8 -6 469,8 -7 192,8 2 759,8 20 192,8 21 199,8 22 192,8 24 194,8 25 329,8 26 650,8 27 508,8 28 7183,8 29 7562,8 3 913,8 30 342,8 34 190,8 4 464,8 5 762,8 6 442,8 7 198,8 8 240,8 9 338,8 10 208,8 12 217,8 13 190,8 14 243,8 15 1405,8 16 406,8 17 252,9 -23 262,9 -25 202,9 -26 1434,9 -27 188,9 -36 188,9 -6 280,9 -1 188,9 -14 188,9 -15 188,9 2 211,9 20 200,9 21 188,9 23 188,9 27 211,9 28 1699,9 29 1603,9 30 5581,9 31 3383,9 35 193,9 4 267,9 5 598,9 7 188,9 1 188,9 15 188,9 16 193,9 17 269,9 18 275,9 19 188,10 -25 186,10 -26 535,10 -27 1485,10 -32 1872,10 -33 3130,10 -34 3725,10 -35 3114,10 -36 6489,10 -7 1401,10 -8 1019,10 0 186,10 20 610,10 21 193,10 24 189,10 25 186,10 27 186,10 28 279,10 29 451,10 3 186,10 30 746,10 31 6046,10 32 5535,10 33 687,10 34 1217,10 35 4090,10 16 186,10 17 205,10 18 269,10 19 209,11 -27 197,11 -28 695,11 -29 251,11 -30 588,11 -31 1435,11 -32 1519,11 -33 212,11 -36 187,11 -7 680,11 -8 184,11 -11 184,11 22 198,11 23 189,11 24 206,11 31 489,11 32 2148,11 33 566,1 -21 1223,1 -23 207,1 -7 453,1 -8 1428,1 -9 207,1 -14 211,1 -15 1401,1 -16 2228,1 -17 5752,1 -18 409,1 23 371,1 24 4673,1 25 8460,1 26 370,1 27 325,1 28 313,1 29 299,1 30 207,1 35 207,1 6 232,1 7 301,1 11 300,1 12 305,1 16 207,1 17 207,1 18 3991,1 19 394,12 -25 196,12 -26 181,12 -29 202,12 -30 799,12 -31 893,12 -33 185,12 -36 190,12 -4 201,12 -5 384,12 -6 181,12 -15 185,12 0 181,12 28 185,12 29 190,12 30 181,12 32 181,12 33 228,13 -30 268,13 -31 191,13 -33 186,13 -35 182,13 -4 447,13 28 187,14 -2 547,14 -3 393,14 -4 179,14 -1 254,14 0 437,14 1 361,15 -22 183,15 -24 177,15 -15 178,15 0 443,15 2 175,15 24 180,15 25 182,15 26 179,15 3 180,15 4 175,15 1 262,16 -2 244,16 -4 173,16 -6 173,16 -1 189,16 0 246,16 21 175,16 22 173,16 23 173,16 24 176,16 7 173,16 19 176,17 5 171,17 6 173,17 16 173,17 17 176,17 18 171,17 19 174'.split(',').map(r=>{const[a,o,p]=r.split(' ').map(Number);return{la:a*5,lo:o*5,p:p/1e4}});
+const CITY=[['Tokyo',35,135],['San Francisco',35,-125],['Istanbul',40,25],['Santiago',-35,-75]];let pickQ=null,spin=true;
+const side2=(v,a,b)=>v>=0?`${v}° to ${v+5}°${a}`:`${-v-5}° to ${-v}°${b}`;
+function choose(q,name){
+  pickQ=q;const c=CITY.find(c=>c[1]===q.la&&c[2]===q.lo),prem=q.p*10/.7;
+  $('where').textContent=`${name||c?.[0]&&c[0]+' region'||side2(q.la,'N','S')+', '+side2(q.lo,'E','W')}: ${(q.p*100).toFixed(1)}% chance. €10M of cover would cost about €${prem.toFixed(2)}M a year${q.p/.7>.3?', too expensive to be practical':''}.`;
+  document.querySelectorAll('#cities button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===c?.[0]));kick();
+}
+$('cities').innerHTML=CITY.map(c=>`<button type="button">${c[0]}</button>`).join('');
+const findQ=c=>QUAKE.find(q=>q.la===c[1]&&q.lo===c[2]);
+const globe=view('v-globe',{yaw:2.2,pitch:.42,dist:9.6,fov:30,sway:.05,fit:1.14,span:4,amb:1.1,sun:2.2,under:0x4a3a2a,light:[-4,5,6],
+  tap(v,e){
+    if(!v.ball)return;const b=v.box.getBoundingClientRect(),r=new THREE.Raycaster();r.setFromCamera(new THREE.Vector2((e.clientX-b.left)/b.width*2-1,1-(e.clientY-b.top)/b.height*2),v.cam);
+    const h=r.intersectObject(v.bars)[0];let q=h&&QUAKE[h.instanceId];
+    if(!q){const s=r.intersectObject(v.ball)[0];if(!s)return;const l=v.turn.worldToLocal(s.point.clone()).normalize();let best=.985;QUAKE.forEach(c=>{const d=c.n.dot(l);if(d>best){best=d;q=c}})}
+    if(q){spin=false;choose(q)}
+  }},v=>{
+  const g=v.turn=new THREE.Group();v.scene.add(g);v.turnY=0;const RR=2,dir=(la,lo)=>{const a=la*Math.PI/180,o=lo*Math.PI/180;return new THREE.Vector3(Math.cos(a)*Math.sin(o),Math.sin(a),Math.cos(a)*Math.cos(o))};
+  v.ball=new THREE.Mesh(new THREE.SphereGeometry(RR,64,48),new THREE.MeshStandardMaterial({color:0x4b3d30,roughness:.95}));g.add(v.ball);
+  const bits=Uint8Array.from(atob(LAND),c=>c.charCodeAt(0)),pts=[];
+  for(let i=0,k=0;i<72;i++){const la=88.75-i*2.5;for(let j=0,skip=0;j<144;j++,k++){skip+=Math.cos(la*Math.PI/180);if(skip<.999)continue;skip-=1;if(bits[k>>3]>>(k&7)&1)pts.push(dir(la,-178.75+j*2.5))}}
+  const dots=new THREE.InstancedMesh(new THREE.CircleGeometry(.032,10),new THREE.MeshBasicMaterial({color:0xa38c69}),pts.length),d=dummy(),Zf=new THREE.Vector3(0,0,1),Y=new THREE.Vector3(0,1,0);
+  pts.forEach((p,i)=>{d.position.copy(p).multiplyScalar(RR+.006);d.quaternion.setFromUnitVectors(Zf,p);d.updateMatrix();dots.setMatrixAt(i,d.matrix)});g.add(dots);
+  const bars=v.bars=instanced(new THREE.BoxGeometry(.062,1,.062).translate(0,.5,0),QUAKE.length,{roughness:.5});g.add(bars);
+  const lo=C('#e3cfa8'),hi=C('#7fa2ff'),sel=C('#ffffff'),col=new THREE.Color();
+  QUAKE.forEach(q=>{q.n=dir(q.la+2.5,q.lo+2.5);q.h=0});let clock=0;
+  v.face=q=>{const a=(q.lo+2.5)*Math.PI/180+v.turnY;v.ty=a+Math.round((v.yaw-a)/TAU)*TAU;v.tp=clamp(q.la*.011+.12,-.4,.8)};
+  if(v.want){v.face(v.want);v.want=null}
+  return dt=>{
+    clock+=dt;if(spin&&!calm)v.turnY-=dt*.09;g.rotation.y=v.turnY;
+    QUAKE.forEach((q,i)=>{if(calm||clock>.2+(1-q.p)*.9)q.h+=(Math.max(.015,q.p*1.05)-q.h)*ease(dt,4);const s=q===pickQ;d.position.copy(q.n).multiplyScalar(RR);d.quaternion.setFromUnitVectors(Y,q.n);d.scale.set(s?1.7:1,Math.max(.001,q.h+(s?.12:0)),s?1.7:1);d.updateMatrix();bars.setMatrixAt(i,d.matrix);bars.setColorAt(i,s?sel:col.copy(lo).lerp(hi,clamp(q.p*1.6,0,1)))});
+    bars.instanceMatrix.needsUpdate=bars.instanceColor.needsUpdate=true;bars.boundingSphere=null;
+  };
+});
+$('v-globe').addEventListener('pointerdown',()=>spin=false);
+document.querySelectorAll('#cities button').forEach((b,i)=>b.onclick=()=>{spin=false;const q=findQ(CITY[i]);choose(q);globe.face?globe.face(q):globe.want=q;kick()});
+choose(findQ(CITY[0]));
+
 /* ---------- Minutes towers ---------- */
 const tw=view('v-towers',{yaw:-.28,pitch:.2,dist:16.5,fov:30,sway:.1,fit:1.32,span:8,look:[0,2.35,0],light:[-5,10,7],tap(v){v.reset?.()}},v=>{
   const sets=[[40,-4.5,'#8b6d45','40 min'],[3,-2.3,'#2348b0','3 min'],[80,1.9,'#8b6d45','80 min'],[60,4.1,'#2348b0','60 min']],TH=.062,N=183,d=dummy(),m=instanced(new THREE.BoxGeometry(1.5,TH*.74,1.5),N,{roughness:.8}),it=[];v.scene.add(m);
@@ -652,8 +720,7 @@ $('jobs').innerHTML=[
  ['Lead Business Analyst','Genpact, Delhi NCR','Feb 2024 to May 2026',['Built and led the two automation projects above.']],
  ['Business Analyst','Genpact, Bengaluru','Aug 2022 to Jan 2024',["Developed an ML sales forecasting model in Python for The Coca-Cola Company's Brazil bottlers, delivered through Power Apps and SharePoint in Scrum and Kanban sprints. Estimated value about $90K a year, later rolled out to McDonald's and Hindustan Unilever."]],
  ['Business Analytics Intern','WESESO, London (remote)','Jan to Mar 2022',['Designed a KPI framework for product reach and engagement after launch. Built a Power BI dashboard on webinar participation, found most participants were aged 12 to 17, and recommended outreach to schools in Delhi NCR.']],
- ['Data Science Intern, Fraud Detection','Bharti Airtel, Delhi NCR','May to Jul 2021',["Engineered fraud features from recharge spikes, location anomalies and usage inconsistencies. Evaluated the model with precision and recall to reduce false positives and revenue leakage, and wrote the team's operating procedure for the system."]],
- ['Library management system','Project','',['A SQL and ASP.NET database with unique book codes and automated email notifications.']]
+ ['Data Science Intern, Fraud Detection','Bharti Airtel, Delhi NCR','May to Jul 2021',["Engineered fraud features from recharge spikes, location anomalies and usage inconsistencies. Evaluated the model with precision and recall to reduce false positives and revenue leakage, and wrote the team's operating procedure for the system."]]
 ].map(([r,c,w,p])=>`<li><div><h3>${r}</h3><p>${c}</p><p class="soft" style="margin-top:0">${w}</p></div><div>${p.map(x=>`<p>${x}</p>`).join('')}</div></li>`).join('');
 
 const CV=[
@@ -661,7 +728,7 @@ const CV=[
  ['Python',/python/i,'Quality-check tool for Circana, request automation for Estée Lauder, forecasting for Coca-Cola'],
  ['Machine learning',/machine.?learning|maschinelle|\bml\b|predictive|data scien/i,'Forecasting at Genpact, fraud detection at Bharti Airtel, and MSc coursework'],
  ['Deep learning',/deep.?learning|neural|tensorflow|keras|computer vision|segmentation/i,'U-Net for liver tumour segmentation, written up in a research paper; TensorFlow/Keras'],
- ['scikit-learn, pandas',/scikit|sklearn|pandas|numpy/i,'Listed Python toolkit, with NumPy, Matplotlib and Seaborn'],
+ ['scikit-learn, pandas',/scikit|sklearn|pandas|numpy/i,'Earthquake risk models (group project); Python toolkit with NumPy, Matplotlib and Seaborn'],
  ['Generative AI',/generative|gen.?ai|\bllms?\b|agentic|\bagents?\b|\bmcp\b|prompt/i,'MSc module in Generative AI and Agentic Systems; Anthropic certificates including MCP and Claude Code'],
  ['MLOps and CI/CD',/ml.?ops|ci\/?.?cd|machine learning operations|deployment/i,'MSc module in Machine Learning Operations; CI/CD'],
  ['NLP',/\bnlp\b|natural language|text mining/i,'Listed skill'],
@@ -669,9 +736,10 @@ const CV=[
  ['Cloud',/\bcloud\b|\baws\b|azure|\bgcp\b/i,'Cloud coursework at Frankfurt School and VIT'],
  ['Power BI and Tableau',/power.?bi|tableau|dashboard|visuali[sz]/i,'Webinar participation dashboard at WESESO in Power BI; Tableau'],
  ['Power Platform',/power (apps|automate|platform)|sharepoint/i,'Request automation for Estée Lauder; forecast delivery to Coca-Cola users'],
- ['Streamlit',/streamlit/i,'Data quality tool for Circana, used by 13 people'],
+ ['Streamlit',/streamlit/i,'Data quality tool for Circana, used by 13 people; ten-stage earthquake risk app'],
  ['Excel',/excel\b/i,'Listed tool'],['Git',/\bgit(hub|lab)?\b/i,'Listed tool'],
- ['Fraud and risk',/fraud|anomal|betrug/i,'Fraud features and precision and recall evaluation at Bharti Airtel'],
+ ['Fraud detection',/fraud|anomal|betrug/i,'Fraud features and precision and recall evaluation at Bharti Airtel'],
+ ['Risk and insurance',/\brisk|insur|versicherung|actuar|underwrit/i,'Earthquake probabilities for 722 regions turned into illustrative insurance premiums (group project)'],
  ['Data quality and ETL',/\betl\b|data quality|data pipeline|validation/i,'Validation cut from 40 minutes to 3 for Circana'],
  ['Automation',/automat/i,'Two Genpact tools saving about 3,800 hours a year together'],
  ['Feature engineering',/feature/i,'Recharge, location and usage features at Bharti Airtel'],
